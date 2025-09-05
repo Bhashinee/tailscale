@@ -5,8 +5,9 @@ http:Client httpClient = check new (serviceurl);
 
 service / on new http:Listener(9090) {
 
-    resource function get greeting() returns string|error {
-        string payload = check httpClient->/retrieve();
+    resource function get greeting() returns json|error {
+        json payload = check httpClient->/retrieve();
         return payload;
     }
+
 }
